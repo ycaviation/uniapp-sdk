@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="libs1">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/插件/bluetooth-ycSdkPlugin/android/libs/rtk-bbpro-core-1.6.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/插件/bluetooth-ycSdkPlugin/android/libs/rtk-core-1.2.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/插件/bluetooth-ycSdkPlugin/android/libs/rtk-dfu-3.3.8.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

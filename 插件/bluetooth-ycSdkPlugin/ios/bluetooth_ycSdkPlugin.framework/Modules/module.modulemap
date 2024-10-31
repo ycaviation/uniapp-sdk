@@ -1,11 +1,4 @@
-framework module bluetooth_ycSdkPlugin {
-  umbrella header "bluetooth_ycSdkPlugin.h"
-  export *
-
-  module * { export * }
-}
-
-module bluetooth_ycSdkPlugin.Swift {
-  header "bluetooth_ycSdkPlugin-Swift.h"
+framework module DCTestUniPlugin {
+  header "DCTestUniPlugin-Swift.h"
   requires objc
 }
