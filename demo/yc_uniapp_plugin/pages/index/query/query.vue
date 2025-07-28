@@ -13,7 +13,8 @@
 </template>
 
 <script>
-	const ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+	var ble;
+	var systemInfo;
 	var _this;
 	export default {
 		data() {
@@ -39,14 +40,37 @@
 		methods: {
 			onLoad() {
 				_this = this;
+				//判断是安卓还是ios系统
+				_this.isAndroidOrIOS();
+				//加载不同的插件
+				if (systemInfo == "android") {
+					ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+				} else {
+					ble = uni.requireNativePlugin('DCTestUniPlugin');
+				}
+			},
+			isAndroidOrIOS() {
+				let type = uni.getSystemInfoSync().platform
+				switch (type) {
+					case 'android':
+						systemInfo = "android";
+						break;
+					case 'ios':
+						systemInfo = "ios";
+						break;
+					default:
+						systemInfo = "other";
+						break;
+				}
 			},
 			settingItemClick(index) {
-				// console.log("点击index:" + index + ",text:" + _this.settingList[index].text);
+				console.log("点击index:" + index + ",text:" + _this.settingList[index].text);
 				uni.showLoading({
 					title: '加载中'
 				});
 				switch (index) {
 					case 0:
+					//查询设备基本信息
 						ble.queryDeviceBasicInfo((res) => {
 							uni.hideLoading();
 							console.log(res.data);
@@ -54,6 +78,7 @@
 						});
 						break;
 					case 1:
+						//查询设备mac地址
 						ble.queryDeviceMacAddress((res) => {
 							uni.hideLoading();
 							console.log(res.data);
@@ -61,6 +86,7 @@
 						});
 						break;
 					case 2:
+						//查询设备型号
 						ble.queryDeviceModel((res) => {
 							uni.hideLoading();
 							console.log(res.data);
@@ -68,6 +94,7 @@
 						});
 						break;
 					case 3:
+						//查询设备主控平台
 						ble.queryDeviceMCU((res) => {
 							uni.hideLoading();
 							console.log(res.data);

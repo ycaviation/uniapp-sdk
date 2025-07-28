@@ -1,0 +1,32 @@
+{
+  "name": "DCTestUniPlugin",
+  "id": "DCTestUniPlugin",
+  "version": "1.0.2",
+  "description": "低功耗蓝牙API原生插件",
+  "_dp_type": "nativeplugin",
+  "_dp_nativeplugin": {
+    "ios": {
+      "plugins": [
+        {
+          "type": "module",
+          "name": "DCTestUniPlugin",
+          "class": "YCUniProductPlugin"
+        }
+      ],
+      "integrateType": "framework",
+      "hooksClass": "SandPluginBluetoothProxy",
+      "capabilities": {
+        "entitlements": {},
+        "plists": {
+          "NSBluetoothPeripheralUsageDescription": "使用蓝牙功能，用于蓝牙配对",
+          "NSBluetoothAlwaysUsageDescription": "使用蓝牙功能，用于蓝牙配对"
+        }
+      },
+      "privacyDescription": {
+        "NSBluetoothPeripheralUsageDescription": "使用蓝牙功能",
+        "NSBluetoothAlwaysUsageDescription": "使用蓝牙功能"
+      },
+      "deploymentTarget": "9.0"
+    }
+  }
+}

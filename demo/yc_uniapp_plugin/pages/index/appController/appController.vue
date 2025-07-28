@@ -13,7 +13,8 @@
 </template>
 
 <script>
-	const ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+	var ble;
+	var systemInfo;
 	var _this;
 	export default {
 		data() {
@@ -81,9 +82,29 @@
 		methods: {
 			onLoad() {
 				_this = this;
+				_this.isAndroidOrIOS();
+				if (systemInfo == "android") {
+					ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+				} else {
+					ble = uni.requireNativePlugin('DCTestUniPlugin');
+				}
+			},
+			isAndroidOrIOS() {
+				let type = uni.getSystemInfoSync().platform
+				switch (type) {
+					case 'android':
+						systemInfo = "android";
+						break;
+					case 'ios':
+						systemInfo = "ios";
+						break;
+					default:
+						systemInfo = "other";
+						break;
+				}
 			},
 			settingItemClick(index) {
-				// console.log("点击index:" + index + ",text:" + _this.settingList[index].text);
+				console.log("点击index:" + index + ",text:" + _this.settingList[index].text);
 				uni.showLoading({
 					title: '加载中'
 				});

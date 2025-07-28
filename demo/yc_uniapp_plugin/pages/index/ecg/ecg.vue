@@ -13,7 +13,8 @@
 </template>
 
 <script>
-	const ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+		var systemInfo;
+    var ble;
 	var _this;
 	export default {
 		data() {
@@ -32,6 +33,44 @@
 		methods: {
 			onLoad() {
 				_this = this;
+					_this.initMethods();
+					var globalEvent = uni.requireNativePlugin('globalEvent');
+					globalEvent.addEventListener("ecgEvent", function(res) {
+							console.log(JSON.stringify(res.data));
+					});
+			},
+			isAndroidOrIOS() {
+				let type = uni.getSystemInfoSync().platform
+				switch (type) {
+					case 'android':
+						systemInfo = "android";
+						break;
+					case 'ios':
+						systemInfo = "ios";
+						break;
+					default:
+						systemInfo = "other";
+						break;
+				}
+			},
+			initMethods() {
+				
+				//判断是安卓和ios系统
+				_this.isAndroidOrIOS();
+				if (systemInfo == "android") {
+					console.log("android bluetooth-ycSdkPlugin");
+					ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+				} else {
+					console.log("ios DCTestUniPlugin");
+					ble = uni.requireNativePlugin('DCTestUniPlugin');
+				}
+				console.log("initPlugin start123" + ble);
+				//初始化插件
+				ble.initPlugin((res) => {
+					console.log("initPlugin" + res.message);
+			
+				});
+				console.log("initPlugin end")
 			},
 			settingItemClick(index) {
 				console.log("点击index:" + index + ",text:" + _this.settingList[index].text);
@@ -40,9 +79,10 @@
 				});
 				switch (index) {
 					case 0:
+					//开始ecg测量
 						ble.startECGMeasurement((res) => {
 							uni.hideLoading();
-							console.log(res.data);
+							console.log("开始测量ECG数据:"+res.data);
 							_this.message = res.data;
 							//60秒倒计时
 							_this.startCountDown();
@@ -57,12 +97,19 @@
 					if (_this.countDown > 0) {
 						_this.countDown--; // 每秒减少1
 						_this.countDownText = `倒计时 ${_this.countDown} 秒`;
+							console.log("countDown:"+_this.countDown);
 					} else {
+						console.log("countDown结束:"+_this.countDown);
 						clearInterval(_this.timer); // 倒计时结束，清除计时器
+						//倒计时结束，停止测量
 						ble.stopECGMeasurement((res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = res.data;
+							//获取ecg测量结果
+							ble.getECGResult(0,(res) =>{
+								console.log("ecg结果:"+res.data);	
+							});
 						});
 					}
 				}, 1000); // 每秒钟执行一次

@@ -14,7 +14,8 @@
 </template>
 
 <script>
-	const ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+	var ble;
+	var systemInfo;
 	var _this;
 	export default {
 		data() {
@@ -204,8 +205,43 @@
 		methods: {
 			onLoad() {
 				_this = this;
+				_this.isAndroidOrIOS();
+				if (systemInfo == "android") {	
+					ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+				} else {
+					ble = uni.requireNativePlugin('DCTestUniPlugin');
+				}
+				ble.initPlugin();
+				var globalEvent = uni.requireNativePlugin('globalEvent');
+
+				var eventName = "deviceMeasurementResult";
+
+				if (systemInfo == "ios") {
+					eventName = "YCDeviceControlTypeHealthDataMeasurementResult";
+
+				}
+				console.log("eventName:" + eventName);
+				globalEvent.addEventListener(eventName, function(res) {
+					console.log("测量" + JSON.stringify(res));
+
+				});
+			},
+			isAndroidOrIOS() {
+				let type = uni.getSystemInfoSync().platform
+				switch (type) {
+					case 'android':
+						systemInfo = "android";
+						break;
+					case 'ios':
+						systemInfo = "ios";
+						break;
+					default:
+						systemInfo = "other";
+						break;
+				}
 			},
 			settingItemClick(index) {
+				console.log("点击index:" + index + ",text:" + _this.settingList[index].text);
 				uni.showLoading({
 					title: '加载中'
 				});
@@ -214,7 +250,7 @@
 						ble.appControlTakePhoto(true, (res) => {
 							uni.hideLoading();
 							console.log(res.data);
-						_this.message = "操作成功";
+							_this.message = "操作成功";
 						});
 						break;
 					case 1:
@@ -229,108 +265,108 @@
 						ble.appControlSport([_this.deviceSportState[1].start, _this.deviceSportType[1].run], (res) => {
 							uni.hideLoading();
 							console.log(res.data);
-								_this.message = "操作成功";
+							_this.message = "开始运动成功";
 						});
 						break;
 					case 3:
-						ble.appControlSport([_this.deviceSportState[0].stop, _this.deviceSportType[1].run], (res) => {
-							uni.hideLoading();
+				uni.hideLoading();
+						ble.appControlSport([_this.deviceSportState[0].stop, _this.deviceSportType[1].run], (res) => {						
 							console.log(res.data);
-								_this.message = "操作成功";
 						});
+						_this.message = "停止运动成功";
 						break;
 					case 4:
 						ble.appControlMeasureHealthData([true, 0], (res) => {
 							uni.hideLoading();
-							console.log(res.data);
+							console.log(res.code);
 						});
 						break;
 					case 5:
-						ble.appControlMeasureHealthData([false, 1], (res) => {
+						ble.appControlMeasureHealthData([false, 0], (res) => {
 							uni.hideLoading();
-							console.log(res.data);
+							console.log(res.code);
 							_this.message = "操作成功";
 						});
 						break;
 					case 6:
-						ble.appControlMeasureHealthData([true, 2], (res) => {
+						ble.appControlMeasureHealthData([true, 1], (res) => {
 							uni.hideLoading();
-							console.log(res.data);
+							console.log(res.code);
 							_this.message = "操作成功";
 						});
 						break;
 					case 7:
-						ble.appControlMeasureHealthData([false, 3], (res) => {
+						ble.appControlMeasureHealthData([false, 1], (res) => {
 							uni.hideLoading();
-							console.log(res.data);
+							console.log(res.code);
 							_this.message = "操作成功";
 						});
 						break;
 					case 8:
-						ble.appControlMeasureHealthData([true, 4], (res) => {
+						ble.appControlMeasureHealthData([true, 2], (res) => {
 							uni.hideLoading();
-							console.log(res.data);
+							console.log(res.code);
 							_this.message = "操作成功";
 						});
 						break;
 					case 9:
-						ble.appControlMeasureHealthData([false, 5], (res) => {
+						ble.appControlMeasureHealthData([false, 2], (res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
 						});
 						break;
 					case 10:
-						ble.appControlMeasureHealthData([true, 6], (res) => {
+						ble.appControlMeasureHealthData([true, 4], (res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
 						});
 						break;
 					case 11:
-						ble.appControlMeasureHealthData([false, 7], (res) => {
+						ble.appControlMeasureHealthData([false, 4], (res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
 						});
 						break;
 					case 12:
-						ble.appControlMeasureHealthData([true, 8], (res) => {
-							uni.hideLoading();
-							console.log(res.data);
-							_this.message = "操作成功";
-						});
-						break;
-					case 13:
-						ble.appControlMeasureHealthData([false, 9], (res) => {
-							uni.hideLoading();
-							console.log(res.data);
-							_this.message = "操作成功";
-						});
-						break;
-					case 14:
-						ble.appControlMeasureHealthData([true, 10], (res) => {
-							uni.hideLoading();
-							console.log(res.data);
-							_this.message = "操作成功";
-						});
-						break;
-					case 15:
-						ble.appControlMeasureHealthData([false, 11], (res) => {
-							uni.hideLoading();
-							console.log(res.data);
-							_this.message = "操作成功";
-						});
-						break;
-					case 16:
 						ble.appControlMeasureHealthData([true, 12], (res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
 						});
 						break;
+					case 13:
+						ble.appControlMeasureHealthData([false, 12], (res) => {
+							uni.hideLoading();
+							console.log(res.data);
+							_this.message = "操作成功";
+						});
+						break;
+					case 14:
+						ble.appControlMeasureHealthData([true, 5], (res) => {
+							uni.hideLoading();
+							console.log(res.data);
+							_this.message = "操作成功";
+						});
+						break;
+					case 15:
+						ble.appControlMeasureHealthData([false, 5], (res) => {
+							uni.hideLoading();
+							console.log(res.data);
+							_this.message = "操作成功";
+						});
+						break;
+					case 16:
+						ble.appControlMeasureHealthData([true, 10], (res) => {
+							uni.hideLoading();
+							console.log(res.data);
+							_this.message = "操作成功";
+						});
+						break;
 					case 17:
-						ble.appControlMeasureHealthData([false, 13], (res) => {
+						ble.appControlMeasureHealthData([false, 10], (res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";

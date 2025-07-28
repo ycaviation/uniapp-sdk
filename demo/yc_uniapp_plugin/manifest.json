@@ -26,15 +26,15 @@
                 "permissions" : [
                     "<uses-permission android:name=\"android.permission.BLUETOOTH\"/>",
                     "<uses-permission android:name=\"android.permission.BLUETOOTH_ADMIN\"/>",
-                    "   <uses-permission android:name=\"android.permission.BLUETOOTH_CONNECT\" /> ",
-                    "    <uses-permission android:name=\"android.permission.BLUETOOTH_SCAN\"/>",
-                    "<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" /> ",
-                    "<uses-permission android:name=\"android.permission.ACCESS_BACKGROUND_LOCATION\" /> ",
+                    "<uses-permission android:name=\"android.permission.BLUETOOTH_CONNECT\" />",
+                    "<uses-permission android:name=\"android.permission.BLUETOOTH_SCAN\"/>",
+                    "<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />",
+                    "<uses-permission android:name=\"android.permission.ACCESS_BACKGROUND_LOCATION\" />",
                     "<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />",
                     "<uses-permission android:name=\"android.permission.ACCESS_LOCATION_EXTRA_COMMANDS\" />",
                     "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" />",
-                    "<uses-permission android:name=\"android.permission.CHANGE_NETWORK_STATE\" /> ",
-                    " <uses-permission android:name=\"android.permission.ACCESS_WIFI_STATE\" /> "
+                    "<uses-permission android:name=\"android.permission.CHANGE_NETWORK_STATE\" />",
+                    "<uses-permission android:name=\"android.permission.ACCESS_WIFI_STATE\" />"
                 ]
             },
             /* ios打包配置 */
@@ -52,11 +52,25 @@
             }
         },
         "nativePlugins" : {
+            "DCTestUniPlugin" : {
+                "__plugin_info__" : {
+                    "name" : "DCTestUniPlugin",
+                    "description" : "低功耗蓝牙API原生插件",
+                    "platforms" : "iOS",
+                    "url" : "",
+                    "android_package_name" : "",
+                    "ios_bundle_id" : "",
+                    "isCloud" : false,
+                    "bought" : -1,
+                    "pid" : "",
+                    "parameters" : {}
+                }
+            },
             "bluetooth-ycSdkPlugin" : {
                 "__plugin_info__" : {
                     "name" : "bluetooth-ycSdkPlugin",
                     "description" : "低功耗蓝牙API原生插件",
-                    "platforms" : "Android,iOS",
+                    "platforms" : "Android",
                     "url" : "",
                     "android_package_name" : "",
                     "ios_bundle_id" : "",

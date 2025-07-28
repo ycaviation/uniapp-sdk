@@ -14,7 +14,8 @@
 </template>
 
 <script>
-	const ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+	var ble;
+	var systemInfo;
 	var _this;
 	export default {
 		data() {
@@ -92,23 +93,47 @@
 					},
 					{
 						text: "24.Drink water reminder"
+					},{
+						text: "25.Find Phone"
 					}
 				]
 			};
 		},
 
 		methods: {
-			onLoad() {
-				_this = this;
-			},
+		onLoad() {
+			_this = this;
+			//判断是安卓和ios系统
+			_this.isAndroidOrIOS();
+			if (systemInfo == "android") {
+				ble = uni.requireNativePlugin('bluetooth-ycSdkPlugin');
+			} else {
+				ble = uni.requireNativePlugin('DCTestUniPlugin');
+			}
+		},
+		isAndroidOrIOS() {
+			let type = uni.getSystemInfoSync().platform
+			switch (type) {
+				case 'android':
+					systemInfo = "android";
+					break;
+				case 'ios':
+					systemInfo = "ios";
+					break;
+				default:
+					systemInfo = "other";
+					break;
+			}
+		},
 			settingItemClick(index) {
-				// console.log("点击index:" + index + ",text:" + _this.settingList[index].text);
+				console.log("点击index:" + index + ",text:" + _this.settingList[index].text);
 				uni.showLoading({
 					title: '加载中'
 				});
 
 				switch (index) {
 					case 0:
+					//设置系统时间
 						ble.setDeviceSyncPhoneTime((res) => {
 							uni.hideLoading();
 							console.log(res.data);
@@ -116,6 +141,7 @@
 						});
 						break;
 					case 1:
+					//设置不是目标，参数是步数目标
 						ble.setDeviceStepGoal(10000, (res) => {
 							uni.hideLoading();
 							console.log(res.data);
@@ -123,6 +149,7 @@
 						});
 						break;
 					case 2:
+					//设置睡眠目标,参数是一个数组，包括小时和分钟
 						ble.setDeviceSleepGoal([8, 30], (res) => {
 							uni.hideLoading();
 							console.log(res.data);
@@ -130,13 +157,15 @@
 						});
 						break;
 					case 3:
-						ble.setDeviceUserInfo([170, 65, 18, 0], (res) => {
+					//设置个人信息，包括身高，体重，性别0代表男性，1代表女性，年龄
+						ble.setDeviceUserInfo([170, 65, 1, 18], (res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
 						});
 						break;
 					case 4:
+					//设置肤色，参数是等级
 						ble.setDeviceSkinColor(0, (res) => {
 							uni.hideLoading();
 							console.log(res.data);
@@ -144,13 +173,15 @@
 						});
 						break;
 					case 5:
-						ble.setDeviceUnit((res) => {
+					//设置单位，包括距离单位，体重单位，体温单位，时间单位，血糖单位，尿酸单位
+						ble.setDeviceUnit([0,0,0,0,0,0],(res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
 						});
 						break;
 					case 6:
+					//设置勿扰，第一个参数位true打开勿扰，false关闭勿扰，第二个参数和第三个参数代表勿扰开始时间的小时和分钟，第四个参数和第五个参数代表勿扰结束时间的小时和分钟
 						ble.setDeviceNotDisturb([true, 9, 30, 12, 0], (res) => {
 							uni.hideLoading();
 							console.log(res.data);
@@ -158,6 +189,7 @@
 						});
 						break;
 					case 7:
+					//设置语言，参数0代表英语，1代表中文
 						ble.setDeviceLanguage(0, (res) => {
 							uni.hideLoading();
 							console.log(res.data);
@@ -172,6 +204,7 @@
 						});
 						break;
 					case 9:
+					//设置左右手佩戴，0代表左手，1代表右手
 						ble.setDeviceWearingPosition(0, (res) => {
 							uni.hideLoading();
 							console.log(res.data);
@@ -179,7 +212,7 @@
 						});
 						break;
 					case 10:
-						ble.setPhoneSystemInfo((res) => {
+						ble.setPhoneSystemInfo([0,"0"],(res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
@@ -200,21 +233,21 @@
 						});
 						break;
 					case 13:
-						ble.setDeviceHealthMonitoringMode((res) => {
+						ble.setDeviceHealthMonitoringMode([0,0],(res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
 						});
 						break;
 					case 14:
-						ble.setDeviceTemperatureMonitoringMode((res) => {
+						ble.setDeviceTemperatureMonitoringMode([0,0],(res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
 						});
 						break;
 					case 15:
-						ble.setDeviceHeartRateAlarm((res) => {
+						ble.setDeviceHeartRateAlarm([0,0,0],(res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
@@ -228,7 +261,7 @@
 						});
 						break;
 					case 17:
-						ble.setDeviceBloodOxygenAlarm((res) => {
+						ble.setDeviceBloodOxygenAlarm([0,0],(res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
@@ -249,7 +282,7 @@
 						});
 						break;
 					case 20:
-						ble.queryDeviceTheme((res) => {
+						ble.queryDeviceTheme(0,(res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
@@ -271,6 +304,14 @@
 						break;
 					case 23:
 						ble.setDevicePeriodicReminderTask([9, 30, 18, 0, 0], (res) => {
+							uni.hideLoading();
+							console.log(res.data);
+							_this.message = "操作成功";
+						});
+						break;
+						case 24:
+						console.log("找手机开关设置");
+						ble.settingFindPhone(1, (res) => {
 							uni.hideLoading();
 							console.log(res.data);
 							_this.message = "操作成功";
